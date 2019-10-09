@@ -2,6 +2,8 @@
 * 一是Chrome上基本没找到一款完全符合自己心意的简洁todolist
 * 二是正在看的Svelte框架文档简洁，总觉得需要试一试是否可用好用
 
+![](https://github.com/onvno/tiny-todo-list/blob/master/gif/screen.png?raw=true)
+
 因为相信看这篇的大多数都是开发，所以这篇除了介绍对清单todolist的理解，另外就是适当穿插一些开发使用到的框架和API接口介绍。
 
 #### 为什么选用Svelte
@@ -83,3 +85,5 @@ TTL做了什么
 * 功能使用缺乏说明文档
 * 没有使用`chrome.storage`同步，这样遇到多台PC的情况,没办法做到信息同步
 
+#### TTL功能演示
+![](https://github.com/onvno/tiny-todo-list/blob/master/gif/ttl%20-%200.1.0.gif?raw=true)
