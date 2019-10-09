@@ -13,7 +13,7 @@
 
 虽说生态如此，但后发总比先来的有优势是铁板的事情，毕竟从模板语法上能看到学习了不少Vue的长处，同时干掉了虚拟DOM,没有中间商赚差价，开发直接燥起来。
 
-> [Svelte官方文档](https://svelte.dev/tutorial/basics)
+> 相关文档：[Svelte官方文档](https://svelte.dev/tutorial/basics)
 
 #### 关于Chrome扩展开发
 Chrome扩展单纯说前端开发又不能完全涵盖，可以说是一个前端练手微项目的绝佳机会。为什么算是微项目：
@@ -34,9 +34,52 @@ Chrome扩展单纯说前端开发又不能完全涵盖，可以说是一个前�
 怎么办，如何在不注册登录（表层原因是不想存储任何用户数据，不作恶，深层原因是还需要自己做数据存储，麻烦），又能让用户肆意存储。有了问题，就考虑这么一个免费的存储空间，嗯，Github issue看好你哟。所以简单测试下，bingo,就用它了。
 
 > 相关API文档：
-* [chrome.storage](https://crxdoc-zh.appspot.com/apps/storage#property-sync)
-* [Github issues api v3](https://developer.github.com/v3/issues/)
+> * [chrome.storage](https://crxdoc-zh.appspot.com/apps/storage#property-sync)
+> * [Github issues api v3](https://developer.github.com/v3/issues/)
 
 #### 功能需求
+说到功能需求，不得不说说我所用到的一些todolist.作为开发和工具爱好者，对工具有些执念。
 
+希望它能简单，这一点偏偏Chrome上的todoist做的是重了又重，当然公司级是考虑赚钱的，可太多没用的总搞得不是很得劲，有时候还会遇到登陆不上的问题，麻烦。
+
+最终还是找到了一款[Simple To-Do List](https://chrome.google.com/webstore/detail/simple-to-do-list/jimdhomgkpmmhhcegiebdajlkmjgikaf)简单有好用的扩展,但稍微一使用，还是发现了几处致命问题：
+* Chrome单条数据存储，导致超过一定条数无法创建
+* 批量删除功能过于强大，容易误操作
+* 无法对任务增加描述
+
+查看了下作者更新时间是多年以前了，所以我理想的简约不简单还是有那么一些距离，就梳理下我自己的需求：
+
+**进行中的任务需要能够支持不同状态**
+常规todolist只能展示完成/未完成两个状态，有时候在任务完成前，没有看到任务进展会有一种挫败感心理
+
+TTL做了什么：
+* TTL支持通过进度条控制/展示目前任务进度
+* 支持任务完成不足1/3, 2/3以内,超过2/3会使用不同字体颜色/粗细展示
+
+
+**需要支持清单任务描述**
+`Simple To-Do List`简单极致到只能创建任务，却不能对任务做一些基本描述
+
+TTL做了什么
+* TTL支持创建时添加
+* TTL支持双击进行编辑
+
+
+** 需要支持强迫症模式 **
+创建一定数量任务如未完成，则限制创新新任务
+
+TTL做了什么
+* TTL支持设置最大任务数，默认100条
+
+** 需要支持遗忘模式 **
+因为经常会遇到创建任务后，但又根本不重要不去管，结果一直在任务列表，怎么办。
+
+TTL做了什么
+长时间未更新的任务直接进入回收站(Forgotten)
+* TTL支持自动回收，默认365天
+
+#### TTL的缺陷
+* 支持导出备份，却暂时还不支持导入
+* 功能使用缺乏说明文档
+* 没有使用`chrome.storage`同步，这样遇到多台PC的情况,没办法做到信息同步
 
