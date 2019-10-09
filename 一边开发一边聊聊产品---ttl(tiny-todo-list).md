@@ -17,20 +17,25 @@
 
 #### 关于Chrome扩展开发
 Chrome扩展单纯说前端开发又不能完全涵盖，可以说是一个前端练手微项目的绝佳机会。为什么算是微项目：
-1.支持`popup`和`background`之前类似前后台的交互 - 可以看做是前后端请求
-2.支持直接跨域接口访问 - 所以可以任性使用任何公共API
-3.免费提供100kb同步 - 无需自己实现登陆注册体系从而实现用户级存储
-4.支持各种浏览器调用
+
+1. 支持`popup`和`background`之前类似前后台的交互 - 可以看做是前后端请求
+2. 支持直接跨域接口访问 - 所以可以任性使用任何公共API
+3. 免费提供100kb同步 - 无需自己实现登陆注册体系从而实现用户级存储
+4. 支持各种浏览器调用
+
 如果你想了解下这个小身材却有大智慧的开发，英文又不一定那么好，那么墙裂推介这个[非官方的开发者文档](https://crxdoc-zh.appspot.com/extensions/devguide),而如果你恰巧对说明性文档不感兴趣，可以看看我写过的一篇问答式入门文档[写个Markdown插件,讲讲Chrome扩展开发](https://juejin.im/post/5b24956951882574d73c6f78)
 
 
 #### 一个遗留问题
-有了前边提到的原因一二，和上手练练新框架的想法，就开始上手做了。
-但还是要说一个做之前就考虑的问题。先前开发[SPS](https://chrome.google.com/webstore/detail/search-to-play-the-song/anfmgjkkbagjfdejhbjdiapgkbhpigpm?hl=zh-CN)时，知道Chrome为每一款扩展提供了100kb的同步功能。这是个神奇的100kb, 有了这100kb的存储，可以做到无需单独账号登陆系统，就可以同步更新。但当你想在100kb范围内存储一批数据时，又会遇到一个问题：每一个对象存储不能超过8kb，也就是说给了你自由，又给了你套了层枷锁，终究没办法翩翩起舞。这也是SPS限制存储40首（甚至有些情况不到40首bug）的原因。
+有了前边提到的原因一二，和上手练练新框架的想法，就开始上手做了。但还是要说一个做之前就考虑的问题。
+
+先前开发[SPS](https://chrome.google.com/webstore/detail/search-to-play-the-song/anfmgjkkbagjfdejhbjdiapgkbhpigpm?hl=zh-CN)时，知道Chrome为每一款扩展提供了100kb的同步功能。这是个神奇的100kb, 有了这100kb的存储，可以做到无需单独账号登陆系统，就可以同步更新。但当你想在100kb范围内存储一批数据时，又会遇到一个问题：每一个对象存储不能超过8kb，也就是说给了你自由，又给了你套了层枷锁，终究没办法翩翩起舞。这也是SPS限制存储40首（甚至有些情况不到40首bug）的原因。
+
 怎么办，如何在不注册登录（表层原因是不想存储任何用户数据，不作恶，深层原因是还需要自己做数据存储，麻烦），又能让用户肆意存储。有了问题，就考虑这么一个免费的存储空间，嗯，Github issue看好你哟。所以简单测试下，bingo,就用它了。
+
 > 相关API文档：
-[chrome.storage](https://crxdoc-zh.appspot.com/apps/storage#property-sync)
-[Github issues api v3](https://developer.github.com/v3/issues/)
+* [chrome.storage](https://crxdoc-zh.appspot.com/apps/storage#property-sync)
+* [Github issues api v3](https://developer.github.com/v3/issues/)
 
 #### 功能需求
 
