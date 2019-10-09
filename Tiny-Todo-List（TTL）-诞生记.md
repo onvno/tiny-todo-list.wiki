@@ -1,4 +1,7 @@
-最近业余写了一款基于Chrome的轻量任务清单扩展 - ttl ([tiny todo list](https://chrome.google.com/webstore/detail/tiny-todo-list/pnifhdgjgkedllddoiehniiddnpccben?hl=zh-CN)),写来原因有一二：
+商店地址:[tiny todo list](https://chrome.google.com/webstore/detail/tiny-todo-list/pnifhdgjgkedllddoiehniiddnpccben?hl=zh-CN)
+Github仓库地址：[tiny-todo-list](https://github.com/onvno/tiny-todo-list)
+
+业余写了款基于Chrome的轻量任务清单扩展 - ttl (tiny todo list),写来原因有一二：
 * 一是Chrome上基本没找到一款完全符合自己心意的简洁todolist
 * 二是正在看的Svelte框架文档简洁，总觉得需要试一试是否可用好用
 
